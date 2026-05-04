@@ -40,6 +40,16 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .comparison .panel:last-child { border-top:.5rem solid var(--green); }
 .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.8rem; margin-top:2rem; }
 .mini-card { border:1px solid var(--line); border-radius:.8rem; padding:2rem; background:#fff; min-height:100%; }
+.reveal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(23rem,1fr)); gap:1.6rem; margin-top:2rem; }
+.reveal-card { border:1px solid var(--line); border-radius:.8rem; background:#fff; overflow:hidden; }
+.reveal-btn { width:100%; border:0; background:#eef6ff; color:#10243a; padding:1.6rem; font-size:1.8rem; font-weight:700; text-align:left; cursor:pointer; }
+.reveal-content { display:none; padding:1.8rem; }
+.reveal-card.open .reveal-content { display:block; }
+.rise-tabs { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.6rem; }
+.tab-btn { padding:.9rem 1.5rem; border-radius:.7rem; border:1px solid #cbd7e5; background:#fff; cursor:pointer; font-size:1.6rem; font-weight:650; }
+.tab-btn.active { background:#eaf4ff; border-color:#7dbaff; color:#07315b; }
+.tab-content { display:none; margin-top:1.8rem; }
+.tab-content.active { display:block; }
 .accordion { border:1px solid #d9e1ea; border-radius:.8rem; overflow:hidden; background:#fff; }
 .accordion-item + .accordion-item { border-top:1px solid #d9e1ea; }
 .accordion-header { background:#f7f9fb; padding:1.6rem 1.8rem; cursor:pointer; font-size:1.8rem; font-weight:700; }
@@ -81,170 +91,374 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 <div class="rise-shell">
 <header class="rise-shell__header">
   <div class="rise-shell__title">Introduction to Instructional Design in Medical Education</div>
-  <div class="rise-shell__meta">Faculty Development Session</div>
 </header>
 <main class="rise-shell__body">
 <div class="rise-page">
 
 <section class="rise-block hero">
-  <h1>Introduction</h1>
-  <p>Instructional design provides a systematic method for making learning in medical education efficient, effective, and engaging.</p>
-  <div class="callout">Core challenge: research in education is robust, but day-to-day teaching often lags in implementation ("know-do" gap).</div>
-</section>
-
-<section class="rise-block alt">
-  <h2>Session Roadmap</h2>
-  <ul class="circle-list">
-    <li><div class="circle-num">1</div><span>Define instructional design and why it matters</span></li>
-    <li><div class="circle-num">2</div><span>Compare instructional design and curriculum design</span></li>
-    <li><div class="circle-num">3</div><span>Apply models, methods, and evaluation to medical training</span></li>
+  <h1>Introduction to Instructional Design in Medical Education</h1>
+  <div class="callout">Introduction</div>
+  <ul>
+    <li>Despite research findings – lag in practical implementation</li>
+    <li>“Know-do” gap within Medical Education</li>
+    <li>Reasearchers use systematic, evidence-based approach</li>
+    <li>Teaching often relies on tradition and personal experience</li>
   </ul>
 </section>
 
-<section class="rise-block">
-  <h2>Teaching vs Research in Academia</h2>
-  <div class="comparison">
+<section class="rise-block alt">
+  <h2>Teaching versus Research in Academia</h2>
+  <div class="callout">How to teach versus What to teach</div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Instructional Design concepts</h2>
+  <div class="rise-tabs">
+    <button class="tab-btn active" type="button" data-group="id-concepts" data-target="id-what">What is Instructional Design?</button>
+    <button class="tab-btn" type="button" data-group="id-concepts" data-target="id-questions">Instructional Design questions</button>
+  </div>
+  <div class="tab-content active" data-group="id-concepts" id="id-what">
     <div class="panel">
-      <h3>Research Orientation</h3>
       <ul>
-        <li>Systematic, evidence-based methodology</li>
-        <li>Explicit methods and evaluative criteria</li>
-        <li>High value placed on reproducibility</li>
+        <li>Instructional Design</li>
+        <li>Creating instructional experiences to make learning efficient, effective, and appealing</li>
+        <li>Systematic</li>
+        <li>Analysis of learning needs</li>
+        <li>Development of instructional materials</li>
+        <li>Evaluation of Instruction</li>
       </ul>
     </div>
+  </div>
+  <div class="tab-content" data-group="id-concepts" id="id-questions">
     <div class="panel">
-      <h3>Teaching Reality</h3>
       <ul>
-        <li>Often shaped by tradition and personal experience</li>
-        <li>Variable alignment among goals, activities, and assessment</li>
-        <li>Less formalized design process in routine practice</li>
+        <li>Where are we going? (Goals of instruction)</li>
+        <li>How will we get there? (Strategies and Media)</li>
+        <li>How will we known when we have arrived? (Assessment strategies)</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="rise-block tint">
-  <h2>Instructional Design: Core Questions</h2>
-  <ul>
-    <li><strong>Where are we going?</strong> Define goals and competencies.</li>
-    <li><strong>How will we get there?</strong> Select strategies, sequencing, and media.</li>
-    <li><strong>How will we know we arrived?</strong> Plan assessment and feedback.</li>
-  </ul>
-</section>
-
 <section class="rise-block alt">
-  <h2>Why Instructional Design Matters</h2>
+  <h2>Importance of Instructional Design</h2>
   <div class="grid-3">
     <div class="mini-card">
-      <h3>Learning Outcomes</h3>
-      <p>Supports student-centered learning, engagement, and motivation through intentional design.</p>
+      <h3>Enhancing Learning Outcomes</h3>
+      <ul>
+        <li>Student-Centered Learning</li>
+        <li>Engagement and Motivation</li>
+      </ul>
     </div>
     <div class="mini-card">
-      <h3>Teaching Quality</h3>
-      <p>Improves consistency across faculty by aligning methods with outcomes and context.</p>
+      <h3>Benefits Beyond the Classroom</h3>
+      <ul>
+        <li>Improved Teaching Practices</li>
+        <li>Institutional Impact</li>
+        <li>Better Patient Care</li>
+      </ul>
     </div>
     <div class="mini-card">
-      <h3>Clinical Impact</h3>
-      <p>Better educational design contributes to safer practice and higher-quality patient care.</p>
+      <h3>Systematic Approach to Education</h3>
+      <ul>
+        <li>Congruence Among Goals, Strategies, and Assessment</li>
+        <li>Problem-Solving Framework</li>
+      </ul>
     </div>
+  </div>
+  <div class="panel" style="margin-top:1.8rem;">
+    <h3>Facilitating Collaboration and Teamwork</h3>
+    <ul>
+      <li>Team Effort</li>
+    </ul>
   </div>
 </section>
 
 <section class="rise-block">
-  <h2>Instructional Design vs Curriculum Design</h2>
-  <div class="comparison">
-    <div class="panel">
-      <h3>Instructional Design (How to Teach)</h3>
-      <p>Focuses on pedagogical and andragogical approaches: delivery, interaction, scaffolding, and assessment implementation.</p>
+  <h2>Instructional Design versus Curriculum Design</h2>
+  <div class="choice-block">
+    <div class="choice-menu">
+      <button class="choice-btn active" type="button" data-choice-group="id-vs-cd" data-choice-target="id-vs-cd-1">Differences between ID and CD</button>
+      <button class="choice-btn" type="button" data-choice-group="id-vs-cd" data-choice-target="id-vs-cd-2">Complementary Roles</button>
+      <button class="choice-btn" type="button" data-choice-group="id-vs-cd" data-choice-target="id-vs-cd-3">Purpose of Each</button>
     </div>
-    <div class="panel">
-      <h3>Curriculum Design (What to Teach)</h3>
-      <p>Focuses on content scope, sequencing, and competency coverage across the program.</p>
+    <div>
+      <div class="choice-panel active panel" id="id-vs-cd-1" data-choice-group="id-vs-cd">
+        <p><strong>Instructional Design</strong> How to Teach</p>
+        <ul>
+          <li>Focus on pedagogical and andragogical approaches</li>
+          <li>Designs learning activities, methods, and delivery strategies</li>
+          <li>Aligns instructional methods with learning goals and assessment</li>
+        </ul>
+        <p><strong>Curriculum Design</strong> What to Teach Focus on Content</p>
+        <ul>
+          <li>Defines scope, sequence, and structure of topics</li>
+          <li>Organizes what learners need across a course or program</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="id-vs-cd-2" data-choice-group="id-vs-cd">
+        <p>Complementary Roles</p>
+        <ul>
+          <li>Curriculum design sets content direction for a course or program</li>
+          <li>Instructional design determines how that content is taught and learned</li>
+          <li>Strong programs depend on alignment between both functions</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="id-vs-cd-3" data-choice-group="id-vs-cd">
+        <p>Purpose of Each</p>
+        <ul>
+          <li>Curriculum design identifies required content and progression</li>
+          <li>Instructional design creates effective learning experiences for that content</li>
+          <li>Together they support coherent instruction and assessment</li>
+        </ul>
+      </div>
     </div>
   </div>
-  <p>These are complementary roles: curriculum defines content architecture; instructional design operationalizes effective learning experiences.</p>
 </section>
 
 <section class="rise-block tint">
-  <h2>Key Learning Theories and Practical Use</h2>
+  <h2>Theoretical Concepts in Instructional Design</h2>
   <div class="accordion">
     <div class="accordion-item">
-      <div class="accordion-header">Constructivism</div>
-      <div class="accordion-content"><p>Learners build understanding through active meaning-making, discussion, and context-rich activities.</p></div>
+      <div class="accordion-header">Learning theories</div>
+      <div class="accordion-content">
+        <p>Key Learning Theories</p>
+        <ul>
+          <li>Constructivism</li>
+          <li>Cognitivism</li>
+          <li>Experiential learning</li>
+        </ul>
+      </div>
     </div>
     <div class="accordion-item">
-      <div class="accordion-header">Cognitivism</div>
-      <div class="accordion-content"><p>Design should account for cognitive load, memory organization, and progressive complexity.</p></div>
+      <div class="accordion-header">Applying Theories to Practice</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Learner-center approach</li>
+          <li>Reflective Learning</li>
+          <li>Self-Regulated Learning</li>
+        </ul>
+      </div>
     </div>
     <div class="accordion-item">
-      <div class="accordion-header">Experiential Learning</div>
-      <div class="accordion-content"><p>Simulation, practice, reflection, and feedback cycles support durable clinical competence.</p></div>
+      <div class="accordion-header">Importance of Theory in Instructional Design</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Learning theories</li>
+          <li>Applying Theories to Practice</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="rise-block alt">
-  <h2>Instructional Design Models in Medical Education</h2>
-  <div class="choice-block">
-    <div class="choice-menu">
-      <button class="choice-btn active" type="button" data-choice-group="id-models" data-choice-target="model-addie">ADDIE</button>
-      <button class="choice-btn" type="button" data-choice-group="id-models" data-choice-target="model-arcs">ARCS</button>
-      <button class="choice-btn" type="button" data-choice-group="id-models" data-choice-target="model-4cid">4C/ID</button>
+  <h2>Instructional Design Models</h2>
+  <p>Key Instructional Design Models</p>
+  <div class="reveal-grid">
+    <div class="reveal-card">
+      <button class="reveal-btn" type="button">ADDIE</button>
+      <div class="reveal-content"><p>Analyze, Design, Develop, Implement, Evaluate</p></div>
     </div>
-    <div>
-      <div class="choice-panel active panel" id="model-addie" data-choice-group="id-models">
-        <p><strong>Analyze, Design, Develop, Implement, Evaluate</strong></p>
-        <p>Useful for structured course development and iterative quality improvement.</p>
-      </div>
-      <div class="choice-panel panel" id="model-arcs" data-choice-group="id-models">
-        <p><strong>Attention, Relevance, Confidence, Satisfaction</strong></p>
-        <p>Targets learner motivation and persistence during demanding training.</p>
-      </div>
-      <div class="choice-panel panel" id="model-4cid" data-choice-group="id-models">
-        <p><strong>Learning Tasks, Supportive Information, Procedural Information, Part-Task Practice</strong></p>
-        <p>Designed for complex skill acquisition in realistic, integrated tasks.</p>
-      </div>
+    <div class="reveal-card">
+      <button class="reveal-btn" type="button">ARCS</button>
+      <div class="reveal-content"><p>Attention, Relevance, Confidence, Satisfaction</p></div>
+    </div>
+    <div class="reveal-card">
+      <button class="reveal-btn" type="button">4C/ID</button>
+      <div class="reveal-content"><p>Four component ID (learning tasks, supportive information, Procedural information, part-task practice)</p></div>
+    </div>
+  </div>
+  <div class="callout">Overview of Instructional Design Models</div>
+  <ul>
+    <li>Systematic Approach</li>
+    <li>Consistency</li>
+    <li>Scalability</li>
+  </ul>
+  <p>Why use ID Models</p>
+</section>
+
+<section class="rise-block">
+  <h2>Application of instructional Design Models in Medical Education</h2>
+  <ul>
+    <li>Using the ADDIE Model in Medical Education</li>
+    <li>Applying the ARCs Model to Enhance Learner Motivation</li>
+    <li>Utilizing the 4C/ID Model for Complex Medical Training</li>
+    <li>Benefits of Applying ID Models in Medical Education</li>
+  </ul>
+</section>
+
+<section class="rise-block tint">
+  <h2>Common Elements and Issues in Instructional Design</h2>
+  <div class="rise-tabs">
+    <button class="tab-btn active" type="button" data-group="common-issues" data-target="issues-1">Design Considerations</button>
+    <button class="tab-btn" type="button" data-group="common-issues" data-target="issues-2">Instructional Strategies</button>
+    <button class="tab-btn" type="button" data-group="common-issues" data-target="issues-3">Assessment Methods</button>
+    <button class="tab-btn" type="button" data-group="common-issues" data-target="issues-4">Design Considerations 2</button>
+  </div>
+  <div class="tab-content active" data-group="common-issues" id="issues-1">
+    <div class="panel">
+      <ul>
+        <li>Learning environment</li>
+        <li>Learner characteristics</li>
+        <li>Contextual factors</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="common-issues" id="issues-2">
+    <div class="panel">
+      <ul>
+        <li>Active learning</li>
+        <li>Scaffolding and support</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="common-issues" id="issues-3">
+    <div class="panel">
+      <ul>
+        <li>Formative versus Summative</li>
+        <li>Alignment with Objectives</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="common-issues" id="issues-4">
+    <div class="panel">
+      <p>Technology Integration</p>
+      <ul>
+        <li>Leveraging E-Learning Tools</li>
+        <li>Just-in-Time Learning</li>
+      </ul>
+      <p>Cultural and Ethical Considerations</p>
+      <ul>
+        <li>Cultural Sensitivity</li>
+        <li>Ethical Instruction</li>
+      </ul>
+      <p>Sustainability and Scalability</p>
+      <ul>
+        <li>Long-Term Planning</li>
+        <li>Scalability</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section class="rise-block">
   <h2>Linking Instructional Methods to Learning Goals</h2>
-  <ul>
-    <li><strong>Knowledge acquisition:</strong> direct instruction and focused retrieval practice.</li>
-    <li><strong>Clinical application:</strong> case-based learning and simulation labs.</li>
-    <li><strong>Critical thinking:</strong> discussions, debates, journal clubs, and research projects.</li>
-    <li><strong>Professionalism and ethics:</strong> mentorship, reflective practice, and ethics case discussion.</li>
-    <li><strong>Collaboration:</strong> interprofessional education and team-based workshops.</li>
+  <ul class="circle-list">
+    <li><div class="circle-num">1</div><span>Align with Learning Objectives</span></li>
+    <li><div class="circle-num">2</div><span>Direct Instruction for Knowledge Acquisition</span></li>
+    <li><div class="circle-num">3</div><span>Case-Based Learning for Clinical Applications</span></li>
+    <li><div class="circle-num">4</div><span>Developing Clinical Skills</span></li>
+    <li><div class="circle-num">5</div><span>Simulation and Skills Labs</span></li>
+    <li><div class="circle-num">6</div><span>Role-Playing and Standardized Patients</span></li>
+    <li><div class="circle-num">7</div><span>Enhancing Critical Thinking</span></li>
+    <li><div class="circle-num">8</div><span>Interactive Discussions and Debates</span></li>
+    <li><div class="circle-num">9</div><span>Journal Clubs and Research Projects</span></li>
   </ul>
+</section>
+
+<section class="rise-block alt">
+  <h2>Linking Instructional Methods with Learning Goals</h2>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Fostering Professionalism and Ethical Reasoning</h3>
+      <ul>
+        <li>Reflective Practice and Mentorship</li>
+        <li>Ethics Case Discussions</li>
+      </ul>
+      <h3>Collaborative and Team-Based Learning</h3>
+      <ul>
+        <li>Interprofessional Education (IPE)</li>
+        <li>Workshops and Group Projects</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Ensuring Flexibility in Instructional Methods</h3>
+      <ul>
+        <li>Adaptability to Different Learnings and Contexts</li>
+        <li>Blended Learning Approaches</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section class="rise-block tint">
   <h2>Evaluation in Instructional Design</h2>
   <div class="card-sequence">
     <div class="sequence-card">
-      <div class="sequence-date">Step 1</div>
-      <p>Define purpose: assess effectiveness and support continuous improvement.</p>
+      <div class="sequence-date">Purpose of Evaluation</div>
+      <p>Assessing Effectiveness</p>
+      <p>Continuous Improvement</p>
     </div>
     <div class="sequence-card">
-      <div class="sequence-date">Step 2</div>
-      <p>Use formative and summative approaches with aligned objectives and feedback channels.</p>
+      <div class="sequence-date">Types of Evaluation</div>
+      <p>Formative</p>
+      <p>Summative</p>
     </div>
     <div class="sequence-card">
-      <div class="sequence-date">Step 3</div>
-      <p>Apply models (Kirkpatrick and CIPP), make data-driven decisions, and iterate.</p>
+      <div class="sequence-date">Evaluation Models</div>
+      <p>Kirkpatrick’s Four Levels of Evaluation</p>
+      <p>Reaction, Learning, Behavior, Results</p>
+      <p>CIPP Model</p>
+      <p>Context, Input, Process, Product</p>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Evaluation in Instructional Design: Key Considerations and Challenges</h2>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Key Considerations</h3>
+      <ul>
+        <li>Alignment with Instructional Objectives</li>
+        <li>Feedback Mechanisms</li>
+        <li>Data-Driven Decisions</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Challenges in Evaluation</h3>
+      <ul>
+        <li>Resource Constraints</li>
+        <li>Resistance to Feedback</li>
+      </ul>
+      <h3>Iterative Process</h3>
+      <ul>
+        <li>Continuous Cycle</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section class="rise-block alt">
   <h2>Conclusion</h2>
-  <ul>
-    <li>Instructional design is essential for bridging evidence and teaching practice.</li>
-    <li>Alignment of goals, strategies, and assessment is foundational.</li>
-    <li>Medical education benefits from active learning, contextual adaptation, and iterative refinement.</li>
-    <li>Long-term excellence requires feedback-driven improvement and institutional commitment.</li>
-  </ul>
+  <div class="panel">
+    <h3>Key Takeaways</h3>
+    <ul>
+      <li>Instructional Design is Essential</li>
+      <li>Integration of Theory and Practice</li>
+      <li>Importance of Alignment</li>
+      <li>Application in Medical Education</li>
+      <li>Tailoring to Specific Needs</li>
+      <li>Focus on Active Learning</li>
+    </ul>
+  </div>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Continuous Improvement</h3>
+      <ul>
+        <li>Iterative Process</li>
+        <li>Feedback-Driven</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Looking Forward</h3>
+      <ul>
+        <li>Embrace Flexibility</li>
+        <li>Commitment to Excellence</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 </div>
@@ -260,6 +474,28 @@ document.querySelectorAll('.accordion-header').forEach(header => {
   header.addEventListener('click', () => {
     header.parentElement.classList.toggle('open');
   });
+});
+
+document.querySelectorAll('.reveal-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    button.parentElement.classList.toggle('open');
+  });
+});
+
+function changeTab(event) {
+  const btn = event.currentTarget;
+  const group = btn.dataset.group;
+  const targetId = btn.dataset.target;
+  const block = btn.closest('.rise-block') || document;
+  block.querySelectorAll('.tab-btn[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  block.querySelectorAll('.tab-content[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  btn.classList.add('active');
+  const target = block.querySelector('#' + targetId);
+  if (target) target.classList.add('active');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', changeTab);
 });
 
 document.querySelectorAll('.choice-btn').forEach(button => {
