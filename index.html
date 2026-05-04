@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Introduction to Instructional Design in Medical Education</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.8; color:#111; overflow:hidden; position:relative; }
+.background-dots { position:fixed; top:0; right:0; width:60%; opacity:0.15; pointer-events:none; z-index:0; }
+.rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+.rise-shell__header { padding:1.8rem 3rem; background:#fff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.rise-shell__title { font-size:2.2rem; font-weight:700; line-height:1.2; }
+.rise-shell__meta { font-size:1.5rem; color:#555; white-space:nowrap; }
+.rise-shell__body { flex:1; overflow-y:auto; padding:5rem 0; }
+.rise-page { width:100%; max-width:104rem; margin:0 auto; padding:0 3.2rem; }
+:root { --space-sm:2.2rem; --space-lg:5rem; --space-xl:7rem; --blue:#007CFF; --green:#0b6b3a; --line:#dde4ee; }
+.rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#fff; border-radius:.8rem; }
+.rise-block.alt { background:#f7f9fb; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block.tint { background:#f4f9ff; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block h1 { font-size:4rem; line-height:1.12; margin:0 0 var(--space-sm); }
+.rise-block h2 { font-size:2.8rem; margin:0 0 var(--space-sm); line-height:1.25; }
+.rise-block h3 { font-size:2rem; margin:0 0 1rem; line-height:1.35; }
+.rise-block p { margin:0 0 var(--space-sm); }
+.rise-block ul { margin:0 0 var(--space-sm); padding-left:2.4rem; }
+.rise-block li { margin:.6rem 0; }
+.cover-screen { position:fixed; inset:0; background:#fff; z-index:5000; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:2rem; transition:opacity .35s ease, visibility .35s ease; }
+.cover-screen.hidden { opacity:0; visibility:hidden; }
+.cover-title { font-size:3.6rem; line-height:1.15; font-weight:750; margin-bottom:3rem; max-width:78rem; }
+.cover-btn { padding:1.2rem 2.4rem; font-size:1.8rem; border-radius:.6rem; border:0; background:var(--blue); color:#fff; cursor:pointer; font-weight:700; }
+.hero { border-top:.8rem solid var(--blue); background:linear-gradient(180deg,#fff,#f7fbff); }
+.callout { border-left:.6rem solid var(--blue); padding:1.8rem 2.2rem; background:#f4f9ff; border-radius:.4rem; margin:var(--space-sm) 0; font-weight:650; }
+.circle-list { padding-left:0 !important; list-style:none; margin-top:2rem; display:grid; gap:1.2rem; }
+.circle-list li { display:flex; align-items:center; margin:0; }
+.circle-num { width:3.2rem; height:3.2rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; margin-right:1rem; flex:0 0 auto; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:2rem; }
+.panel { border:1px solid var(--line); border-radius:.8rem; padding:2.2rem; background:#fff; }
+.comparison .panel:first-child { border-top:.5rem solid #7a8a9a; }
+.comparison .panel:last-child { border-top:.5rem solid var(--green); }
+.grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.8rem; margin-top:2rem; }
+.mini-card { border:1px solid var(--line); border-radius:.8rem; padding:2rem; background:#fff; min-height:100%; }
+.accordion { border:1px solid #d9e1ea; border-radius:.8rem; overflow:hidden; background:#fff; }
+.accordion-item + .accordion-item { border-top:1px solid #d9e1ea; }
+.accordion-header { background:#f7f9fb; padding:1.6rem 1.8rem; cursor:pointer; font-size:1.8rem; font-weight:700; }
+.accordion-content { display:none; padding:1.8rem; background:#fff; }
+.accordion-item.open .accordion-content { display:block; }
+.choice-block { display:grid; grid-template-columns:28rem 1fr; gap:2rem; align-items:start; }
+.choice-menu { display:grid; gap:1rem; }
+.choice-btn { border:1px solid #cbd7e5; background:#fff; text-align:left; padding:1.4rem 1.6rem; border-radius:.7rem; font-size:1.65rem; font-weight:700; cursor:pointer; }
+.choice-btn.active { border-color:var(--blue); background:#eaf4ff; }
+.choice-panel { display:none; }
+.choice-panel.active { display:block; }
+.card-sequence { position:relative; margin:3rem auto; width:100%; max-width:82rem; }
+.card-sequence::before { content:""; position:absolute; left:2rem; top:0; width:2px; height:100%; background:#d9e1ea; z-index:0; }
+.sequence-card { position:relative; background:#fff; border-radius:.8rem; padding:2.2rem 2.6rem; margin:2.4rem 0 2.4rem 4rem; box-shadow:0 4px 18px rgba(0,0,0,.07); border-left:.4rem solid var(--green); z-index:2; }
+.sequence-date { color:var(--green); font-weight:800; font-size:1.6rem; margin-bottom:.6rem; }
+@media (max-width:850px) {
+  .rise-shell__header { align-items:flex-start; flex-direction:column; }
+  .grid-3, .choice-block, .comparison { grid-template-columns:1fr; }
+  .rise-block { padding:3rem 2rem; margin-block:4rem; }
+  .rise-page { padding:0 1.8rem; }
+}
+</style>
+</head>
+<body>
+<svg class="background-dots" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#007CFF"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#dots1)" />
+</svg>
+
+<div class="cover-screen" id="cover">
+  <div class="cover-title">Introduction to Instructional Design in Medical Education</div>
+  <button class="cover-btn" id="coverBegin">Begin</button>
+</div>
+
+<div class="rise-shell">
+<header class="rise-shell__header">
+  <div class="rise-shell__title">Introduction to Instructional Design in Medical Education</div>
+  <div class="rise-shell__meta">Faculty Development Session</div>
+</header>
+<main class="rise-shell__body">
+<div class="rise-page">
+
+<section class="rise-block hero">
+  <h1>Introduction</h1>
+  <p>Instructional design provides a systematic method for making learning in medical education efficient, effective, and engaging.</p>
+  <div class="callout">Core challenge: research in education is robust, but day-to-day teaching often lags in implementation ("know-do" gap).</div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Session Roadmap</h2>
+  <ul class="circle-list">
+    <li><div class="circle-num">1</div><span>Define instructional design and why it matters</span></li>
+    <li><div class="circle-num">2</div><span>Compare instructional design and curriculum design</span></li>
+    <li><div class="circle-num">3</div><span>Apply models, methods, and evaluation to medical training</span></li>
+  </ul>
+</section>
+
+<section class="rise-block">
+  <h2>Teaching vs Research in Academia</h2>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Research Orientation</h3>
+      <ul>
+        <li>Systematic, evidence-based methodology</li>
+        <li>Explicit methods and evaluative criteria</li>
+        <li>High value placed on reproducibility</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Teaching Reality</h3>
+      <ul>
+        <li>Often shaped by tradition and personal experience</li>
+        <li>Variable alignment among goals, activities, and assessment</li>
+        <li>Less formalized design process in routine practice</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Instructional Design: Core Questions</h2>
+  <ul>
+    <li><strong>Where are we going?</strong> Define goals and competencies.</li>
+    <li><strong>How will we get there?</strong> Select strategies, sequencing, and media.</li>
+    <li><strong>How will we know we arrived?</strong> Plan assessment and feedback.</li>
+  </ul>
+</section>
+
+<section class="rise-block alt">
+  <h2>Why Instructional Design Matters</h2>
+  <div class="grid-3">
+    <div class="mini-card">
+      <h3>Learning Outcomes</h3>
+      <p>Supports student-centered learning, engagement, and motivation through intentional design.</p>
+    </div>
+    <div class="mini-card">
+      <h3>Teaching Quality</h3>
+      <p>Improves consistency across faculty by aligning methods with outcomes and context.</p>
+    </div>
+    <div class="mini-card">
+      <h3>Clinical Impact</h3>
+      <p>Better educational design contributes to safer practice and higher-quality patient care.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Instructional Design vs Curriculum Design</h2>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Instructional Design (How to Teach)</h3>
+      <p>Focuses on pedagogical and andragogical approaches: delivery, interaction, scaffolding, and assessment implementation.</p>
+    </div>
+    <div class="panel">
+      <h3>Curriculum Design (What to Teach)</h3>
+      <p>Focuses on content scope, sequencing, and competency coverage across the program.</p>
+    </div>
+  </div>
+  <p>These are complementary roles: curriculum defines content architecture; instructional design operationalizes effective learning experiences.</p>
+</section>
+
+<section class="rise-block tint">
+  <h2>Key Learning Theories and Practical Use</h2>
+  <div class="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header">Constructivism</div>
+      <div class="accordion-content"><p>Learners build understanding through active meaning-making, discussion, and context-rich activities.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Cognitivism</div>
+      <div class="accordion-content"><p>Design should account for cognitive load, memory organization, and progressive complexity.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Experiential Learning</div>
+      <div class="accordion-content"><p>Simulation, practice, reflection, and feedback cycles support durable clinical competence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Instructional Design Models in Medical Education</h2>
+  <div class="choice-block">
+    <div class="choice-menu">
+      <button class="choice-btn active" type="button" data-choice-group="id-models" data-choice-target="model-addie">ADDIE</button>
+      <button class="choice-btn" type="button" data-choice-group="id-models" data-choice-target="model-arcs">ARCS</button>
+      <button class="choice-btn" type="button" data-choice-group="id-models" data-choice-target="model-4cid">4C/ID</button>
+    </div>
+    <div>
+      <div class="choice-panel active panel" id="model-addie" data-choice-group="id-models">
+        <p><strong>Analyze, Design, Develop, Implement, Evaluate</strong></p>
+        <p>Useful for structured course development and iterative quality improvement.</p>
+      </div>
+      <div class="choice-panel panel" id="model-arcs" data-choice-group="id-models">
+        <p><strong>Attention, Relevance, Confidence, Satisfaction</strong></p>
+        <p>Targets learner motivation and persistence during demanding training.</p>
+      </div>
+      <div class="choice-panel panel" id="model-4cid" data-choice-group="id-models">
+        <p><strong>Learning Tasks, Supportive Information, Procedural Information, Part-Task Practice</strong></p>
+        <p>Designed for complex skill acquisition in realistic, integrated tasks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Linking Instructional Methods to Learning Goals</h2>
+  <ul>
+    <li><strong>Knowledge acquisition:</strong> direct instruction and focused retrieval practice.</li>
+    <li><strong>Clinical application:</strong> case-based learning and simulation labs.</li>
+    <li><strong>Critical thinking:</strong> discussions, debates, journal clubs, and research projects.</li>
+    <li><strong>Professionalism and ethics:</strong> mentorship, reflective practice, and ethics case discussion.</li>
+    <li><strong>Collaboration:</strong> interprofessional education and team-based workshops.</li>
+  </ul>
+</section>
+
+<section class="rise-block tint">
+  <h2>Evaluation in Instructional Design</h2>
+  <div class="card-sequence">
+    <div class="sequence-card">
+      <div class="sequence-date">Step 1</div>
+      <p>Define purpose: assess effectiveness and support continuous improvement.</p>
+    </div>
+    <div class="sequence-card">
+      <div class="sequence-date">Step 2</div>
+      <p>Use formative and summative approaches with aligned objectives and feedback channels.</p>
+    </div>
+    <div class="sequence-card">
+      <div class="sequence-date">Step 3</div>
+      <p>Apply models (Kirkpatrick and CIPP), make data-driven decisions, and iterate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Conclusion</h2>
+  <ul>
+    <li>Instructional design is essential for bridging evidence and teaching practice.</li>
+    <li>Alignment of goals, strategies, and assessment is foundational.</li>
+    <li>Medical education benefits from active learning, contextual adaptation, and iterative refinement.</li>
+    <li>Long-term excellence requires feedback-driven improvement and institutional commitment.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+document.getElementById('coverBegin').addEventListener('click', () => {
+  document.getElementById('cover').classList.add('hidden');
+});
+
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('.choice-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const group = button.dataset.choiceGroup;
+    const targetId = button.dataset.choiceTarget;
+    const block = button.closest('.choice-block');
+    block.querySelectorAll('.choice-btn[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    block.querySelectorAll('.choice-panel[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const target = block.querySelector('#' + targetId);
+    if (target) target.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
